@@ -1098,6 +1098,30 @@ Dog.parse({ name: "Yeller" }); // ✅
 </Tab>
 </Tabs>
 
+Optional keys will not throw validation errors if the key is not included in the object to be parsed:
+
+<Tabs groupId="lib" items={["Zod", "Zod Mini"]}>
+<Tab value="Zod">
+```ts z.object
+const ValidatedDog = z.object({
+  name: z.string(),
+  age: z.number().optional().refine(() => true === false)
+});
+
+ValidatedDog.parse({ name: "Yeller" }); // ✅
+```
+</Tab>
+<Tab value="Zod Mini">
+```ts z.object
+const ValidatedDog = z.object({
+  name: z.string(),
+  age: z.optional(z.number()).check(z.refine(() => true === false))
+});
+
+ValidatedDog.parse({ name: "Yeller" }); // ✅
+```
+</Tab>
+</Tabs>
 
 
 By default, unrecognized keys are *stripped* from the parsed result:
@@ -1105,7 +1129,7 @@ By default, unrecognized keys are *stripped* from the parsed result:
 ```ts z.object
 Dog.parse({ name: "Yeller", extraKey: true });
 // => { name: "Yeller" }
-```
+``` 
 
 ### `z.strictObject`
 
